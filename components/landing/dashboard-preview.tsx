@@ -1,6 +1,3 @@
-"use client"
-
-import { useState } from "react"
 import { 
   BarChart3, 
   Users, 
@@ -14,7 +11,7 @@ import {
 } from "lucide-react"
 
 export function DashboardPreview() {
-  const [activeTab, setActiveTab] = useState("overview")
+  const activeTab = "overview"
 
   return (
     <section id="modules" className="py-16 lg:py-24 bg-gradient-to-b from-[#0446A5]/5 to-white">
@@ -88,9 +85,8 @@ export function DashboardPreview() {
                 {/* Tab Navigation */}
                 <div className="flex items-center gap-2 mb-6">
                   {["overview", "attendance", "payroll", "analytics"].map((tab) => (
-                    <button
+                    <div
                       key={tab}
-                      onClick={() => setActiveTab(tab)}
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                         activeTab === tab
                           ? "bg-[#0446A5] text-white"
@@ -98,7 +94,7 @@ export function DashboardPreview() {
                       }`}
                     >
                       {tab.charAt(0).toUpperCase() + tab.slice(1)}
-                    </button>
+                    </div>
                   ))}
                 </div>
 
